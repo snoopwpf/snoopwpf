@@ -1,6 +1,6 @@
 ﻿# Changelog for Snoop
 
-## 6.2.0 (preview)
+## 6.2.0
 
 - ### Bug fixes
 
