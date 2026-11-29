@@ -286,7 +286,7 @@ class Build : NukeBuild
         .Executes(() =>
         {
             var outputFile = $"{ArtifactsDirectory / $"{ProjectName}.{SemVer}.msi"}";
-            ProcessTasks.StartProcess("dotnet", $"wix build -bindpath \"{CurrentBuildOutputDirectory}\" -define ProductVersion=\"{MajorMinorPatch}\" -ext {WixUIExtension} -o \"{outputFile}\" -nologo {ProjectName}.wxs")
+            ProcessTasks.StartProcess("dotnet", $"wix build -bindpath \"{CurrentBuildOutputDirectory}\" -bindpath BuildOutput=\"{CurrentBuildOutputDirectory}\" -define ProductVersion=\"{MajorMinorPatch}\" -ext {WixUIExtension} -o \"{outputFile}\" -nologo {ProjectName}.wxs")
                 .AssertZeroExitCode();
             CheckSumFiles.Add(outputFile);
             AppVeyor.Instance?.PushArtifact(outputFile);
