@@ -381,7 +381,7 @@ internal static class Commands
             encoder.Save(stream);
         }
 
-        return new JsonObject { ["file"] = path, ["size"] = $"{width}x{height}", ["note"] = "Rendered from the WPF visual tree; HwndHost content such as WebView2 is not included." };
+        return new JsonObject { ["file"] = path, ["size"] = $"{width}x{height}", ["note"] = "Rendered from the WPF visual tree; HwndHost content (e.g. the classic WebView2 control) is not included; WebView2CompositionControl is." };
     }
 
     private static JsonNode ExecuteCommand(JsonObject request)
