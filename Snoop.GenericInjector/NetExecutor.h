@@ -1,7 +1,7 @@
 #pragma once
 
 #include "pch.h"
-#include "mscoree.h"
+#include "ClrHosting.h"
 
 #include "FrameworkExecutor.h"
 

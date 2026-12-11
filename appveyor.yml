@@ -22,11 +22,6 @@ install:
   # Runtimes required to run the build project and the tests for older target frameworks
   - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 8.0 -InstallDir "C:\Program Files\dotnet"
   - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 10.0 -InstallDir "C:\Program Files\dotnet"
-  # .NET Framework developer pack, which provides mscoree.lib for Snoop.GenericInjector (not included in the Visual Studio 2026 image).
-  # Dependencies are ignored, because the netfx-4.8.1 runtime package fails (exit code 5100) on Windows Server 2025, which already ships .NET Framework 4.8.1.
-  # chocolatey-dotnetfx.extension provides the install helper used by the developer pack, so it has to be installed explicitly.
-  - cmd: choco install chocolatey-dotnetfx.extension -y --no-progress
-  - cmd: choco install netfx-4.8.1-devpack -y --no-progress --ignore-dependencies
 
 build_script:
   - ps: dotnet --info

@@ -2,7 +2,7 @@
 
 #include "pch.h"
 
-#include <metahost.h>
+#include "ClrHosting.h"
 
 #include "FrameworkExecutor.h"
 

@@ -1,19 +1,41 @@
 #include "pch.h"
 #include "NetFrameworkExecutor.h"
 
-#include <metahost.h>
-#include "mscoree.h"
-#pragma comment(lib, "mscoree.lib")
-
+// Returns the ICLRRuntimeHost instance or nullptr on failure.
 ICLRRuntimeHost* NetFrameworkExecutor::GetNETFullCLRRuntimeHost()
 {
+	// mscoree.dll is resolved at runtime instead of linking against mscoree.lib.
+	// This removes the build dependency on the .NET Framework SDK and avoids loading mscoree.dll into .NET (Core) processes.
+	// The module is intentionally never freed, as the runtime objects we get from it are bound to it.
+	this->Log(L"Getting handle for mscoree.dll...");
+	auto* const mscoreeModule = ::LoadLibraryW(L"mscoree.dll");
+
+	if (!mscoreeModule)
+	{
+		this->Log(L"Could not get handle for mscoree.dll.");
+		return nullptr;
+	}
+
+	this->Log(L"Got handle for mscoree.dll.");
+
+	this->Log(L"Getting handle for CLRCreateInstance...");
+	const auto pfnCLRCreateInstance = reinterpret_cast<FnCLRCreateInstance>(::GetProcAddress(mscoreeModule, "CLRCreateInstance"));
+
+	if (!pfnCLRCreateInstance)
+	{
+		this->Log(L"Could not get handle for CLRCreateInstance.");
+		return nullptr;
+	}
+
+	this->Log(L"Got handle for CLRCreateInstance.");
+
 	ICLRMetaHost* metaHost = nullptr;
 	ICLRRuntimeInfo* runtimeInfo = nullptr;
 	ICLRRuntimeHost* runtimeHost = nullptr;
 
 	this->Log(L"Trying to get runtime meta host...");
 
-	if (CLRCreateInstance(CLSID_CLRMetaHost, IID_ICLRMetaHost, reinterpret_cast<LPVOID*>(&metaHost)) == S_OK)
+	if (pfnCLRCreateInstance(CLSID_CLRMetaHost, IID_ICLRMetaHost, reinterpret_cast<LPVOID*>(&metaHost)) == S_OK)
 	{
 		this->Log(L"Got runtime meta host.");
 
@@ -35,13 +57,14 @@ ICLRRuntimeHost* NetFrameworkExecutor::GetNETFullCLRRuntimeHost()
 			{
 				this->Log(L"Could not get runtime host.");
 			}
+
+			runtimeInfo->Release();
 		}
 		else
 		{
 			this->Log(L"Could not get runtime info.");
 		}
 
-		runtimeInfo->Release();
 		metaHost->Release();
 	}
 	else

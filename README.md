@@ -156,7 +156,6 @@ Requirements:
 
 - Visual Studio 2026 or later
   - C++ payloads (x86/x64 and optionally ARM/ARM64)
-  - .NET 4.8.1 SDK
   - You can import the [.vsconfig](.vsconfig) file in the Visual Studio installer to let it install all required components
 - .NET SDK 11.0.100 or later
 

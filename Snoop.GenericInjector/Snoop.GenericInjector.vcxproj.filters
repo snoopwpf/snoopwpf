@@ -21,6 +21,9 @@
     <ClInclude Include="pch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ClrHosting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="FrameworkExecutor.h">
       <Filter>Header Files</Filter>
     </ClInclude>

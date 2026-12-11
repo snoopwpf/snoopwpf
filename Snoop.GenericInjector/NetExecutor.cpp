@@ -1,10 +1,6 @@
 #include "pch.h"
 #include "NetExecutor.h"
 
-#include "mscoree.h"
-
-typedef HRESULT(STDAPICALLTYPE* FnGetNETCoreCLRRuntimeHost)(REFIID riid, IUnknown** pUnk);
-
 // Returns the ICLRRuntimeHost instance or nullptr on failure.
 ICLRRuntimeHost* NetExecutor::GetNETCoreCLRRuntimeHost()
 {
@@ -21,7 +17,7 @@ ICLRRuntimeHost* NetExecutor::GetNETCoreCLRRuntimeHost()
 
 	this->Log(L"Getting handle for GetCLRRuntimeHost...");
 
-	const auto pfnGetCLRRuntimeHost = reinterpret_cast<FnGetNETCoreCLRRuntimeHost>(::GetProcAddress(coreCLRModule, "GetCLRRuntimeHost"));
+	const auto pfnGetCLRRuntimeHost = reinterpret_cast<FnGetCLRRuntimeHost>(::GetProcAddress(coreCLRModule, "GetCLRRuntimeHost"));
 	if (!pfnGetCLRRuntimeHost)
 	{
 		this->Log(L"Could not get handle for GetCLRRuntimeHost.");

@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="ClrHosting.h" />
     <ClInclude Include="FrameworkExecutor.h" />
     <ClInclude Include="NetExecutor.h" />
     <ClInclude Include="NetFrameworkExecutor.h" />
