@@ -121,7 +121,7 @@ public class ProcessWrapper
         var productVersion = coreclrVersion.ProductMajorPart;
         return productVersion switch
         {
-            >= 6 => "net6.0-windows",
+            >= 8 => "net8.0-windows",
             4 => "net462",
             _ => throw new NotSupportedException($".NET version {coreclrVersion.ProductVersion} is not supported.")
         };

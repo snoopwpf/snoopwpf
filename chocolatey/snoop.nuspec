@@ -41,10 +41,10 @@
     <file src="..\bin\$Configuration$\net462\Snoop.Core*.pdb" target="tools\net462\" />
     <file src="..\bin\$Configuration$\net462\System.Management.Automation.dll" target="tools\net462\" />
 
-    <file src="..\bin\$Configuration$\net6.0-windows\Snoop.Core*.config" target="tools\net6.0-windows\" />
-    <file src="..\bin\$Configuration$\net6.0-windows\Snoop.Core*.dll" target="tools\net6.0-windows\" />
-    <file src="..\bin\$Configuration$\net6.0-windows\Snoop.Core*.pdb" target="tools\net6.0-windows\" />
-    <file src="..\bin\$Configuration$\net6.0-windows\Snoop.Core*.json" target="tools\net6.0-windows\" />
+    <file src="..\bin\$Configuration$\net8.0-windows\Snoop.Core*.config" target="tools\net8.0-windows\" />
+    <file src="..\bin\$Configuration$\net8.0-windows\Snoop.Core*.dll" target="tools\net8.0-windows\" />
+    <file src="..\bin\$Configuration$\net8.0-windows\Snoop.Core*.pdb" target="tools\net8.0-windows\" />
+    <file src="..\bin\$Configuration$\net8.0-windows\Snoop.Core*.json" target="tools\net8.0-windows\" />
 
     <file src="..\bin\$Configuration$\Snoop.GenericInjector.*.dll" target="tools\" />
     <file src="..\bin\$Configuration$\Snoop.GenericInjector.*.pdb" target="tools\" />

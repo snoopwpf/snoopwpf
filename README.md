@@ -25,13 +25,19 @@ You can change property values, view triggers, set breakpoints on property chang
 ## Supported .NET versions
 
 - .NET Framework >= 4.6.2
-- .NET >= 6
-  - Tested with 6, 7, 8, 9 and 10. Future versions might just work.
+- .NET >= 8
+  - Tested with 8, 9 and 10. Future versions might just work.
   - **Restrictions:** Self-Contained single file applications are not supported as there is no reliable way to get a handle to the .NET runtime
 
 ## Versions
 
 You can read the [changelog](Changelog.md) for details on what changed in which version.
+
+### [7.0.0](../../releases/tag/v7.0.0)
+
+Breaking:
+
+- Dropped support for .NET 6 and 7
 
 ### [6.0.0](../../releases/tag/v6.0.0)
 
@@ -140,6 +146,7 @@ The minimum versions are:
 | 4.0   | 4.5.1          | 3.0  |
 | 5.0   | 4.5.2          | 3.1  |
 | 6.0   | 4.6.2          | 6.0  |
+| 7.0   | 4.6.2          | 8.0  |
 
 ## How do i build Snoop?
 

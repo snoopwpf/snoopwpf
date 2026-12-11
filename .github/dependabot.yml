@@ -6,12 +6,10 @@ updates:
     interval: monthly
   open-pull-requests-limit: 10
   ignore:
+  # 7.5 and later require newer .NET versions than our minimum core target framework (net8.0)
   - dependency-name: System.Management.Automation
     versions:
-    - "> 6.2.3, < 7"
-  - dependency-name: System.Management.Automation
-    versions:
-    - ">= 7.a, < 8"
+    - ">= 7.5.0"
   - dependency-name: Verify.NUnit
     versions:
     - "> 11.0.3"

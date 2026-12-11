@@ -1,5 +1,11 @@
 ﻿# Changelog for Snoop
 
+## 7.0.0
+
+- ### Breaking changes
+
+  - Dropped support for .NET 6 and 7 (.NET 8 is now the minimum supported .NET version)
+
 ## 6.2.0
 
 - ### Bug fixes

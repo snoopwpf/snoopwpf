@@ -6,7 +6,7 @@
     <ApplicationIcon>..\Artwork\Snoop.ico</ApplicationIcon>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 
-    <RollForward>Major</RollForward> <!-- can be removed as soon as we build with net6.0 -->
+    <RollForward>Major</RollForward>
 
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 

@@ -21,7 +21,7 @@
             <Files Directory="net462" Include="!(bindpath.BuildOutput)net462/Snoop.*" />
             <Files Directory="net462" Include="!(bindpath.BuildOutput)net462/System.Management.Automation.dll" />
 
-            <Files Directory="net60" Include="!(bindpath.BuildOutput)net6.0-windows/Snoop.*" />
+            <Files Directory="net80" Include="!(bindpath.BuildOutput)net8.0-windows/Snoop.*" />
 
             <ComponentGroupRef Id="MainFiles"/>
 
@@ -59,7 +59,7 @@
         <StandardDirectory Id="ProgramFilesFolder">
             <Directory Id="INSTALLDIR" Name="Snoop">
                 <Directory Id="net462" Name="net462" />
-                <Directory Id="net60" Name="net6.0-windows" />
+                <Directory Id="net80" Name="net8.0-windows" />
 
                 <Directory Id="SnoopScriptsFolder" Name="Scripts">
                     <Component Id="SnoopScriptsComponent" Guid="65AD97C3-5B32-4020-892C-1D0E38656D6D">
