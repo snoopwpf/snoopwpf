@@ -22,6 +22,8 @@ install:
   # Runtimes required to run the build project and the tests for older target frameworks
   - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 8.0 -InstallDir "C:\Program Files\dotnet"
   - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 10.0 -InstallDir "C:\Program Files\dotnet"
+  # .NET Framework developer pack, which provides mscoree.lib for Snoop.GenericInjector (not included in the Visual Studio 2026 image)
+  - cmd: choco install netfx-4.8.1-devpack -y --no-progress
 
 build_script:
   - ps: dotnet --info
