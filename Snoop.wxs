@@ -18,10 +18,10 @@
 
         <Feature Id="ProductFeature" Title="Snoop" Description="Snoop, the WPF Spying Utility" Level="1"
                  ConfigurableDirectory="INSTALLDIR">
-            <Files Directory="net462" Include="net462/Snoop.*" />
-            <Files Directory="net462" Include="net462/System.Management.Automation.dll" />
+            <Files Directory="net462" Include="!(bindpath.BuildOutput)net462/Snoop.*" />
+            <Files Directory="net462" Include="!(bindpath.BuildOutput)net462/System.Management.Automation.dll" />
 
-            <Files Directory="net60" Include="net6.0-windows/Snoop.*" />
+            <Files Directory="net60" Include="!(bindpath.BuildOutput)net6.0-windows/Snoop.*" />
 
             <ComponentGroupRef Id="MainFiles"/>
 
@@ -30,16 +30,16 @@
         </Feature>
 
         <ComponentGroup Id="MainFiles" Directory="INSTALLDIR">
-            <Files Include="Snoop.GenericInjector.*.dll" />
-            <Files Include="Snoop.GenericInjector.*.pdb" />
-            <Files Include="Snoop.InjectorLauncher.*.json" />
-            <Files Include="Snoop.InjectorLauncher.*.dll" />
-            <Files Include="Snoop.InjectorLauncher.*.dll.config" />
-            <Files Include="Snoop.InjectorLauncher.*.exe" />
-            <Files Include="Snoop.InjectorLauncher.*.exe.config" />
-            <Files Include="Snoop.InjectorLauncher.*.pdb" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.GenericInjector.*.dll" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.GenericInjector.*.pdb" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.json" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.dll" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.dll.config" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.exe" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.exe.config" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.InjectorLauncher.*.pdb" />
 
-            <Files Include="Snoop.Core.*" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.Core.*" />
 
             <File Source="Snoop.exe">
                 <Shortcut Id="desktopSnoopShortcut" Directory="DesktopFolder" Name="Snoop"
@@ -48,12 +48,12 @@
                           WorkingDirectory="INSTALLDIR" Icon="Snoop.exe" IconIndex="0" Advertise="yes"/>
             </File>
 
-            <Files Include="Snoop.exe.config" />
-            <Files Include="Snoop.pdb" />
-            <Files Include="Snoop.com" />
-            <Files Include="Snoop.com.config" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.exe.config" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.pdb" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.com" />
+            <Files Include="!(bindpath.BuildOutput)Snoop.com.config" />
 
-            <Files Include="CommandLine.dll" />
+            <Files Include="!(bindpath.BuildOutput)CommandLine.dll" />
         </ComponentGroup>
 
         <StandardDirectory Id="ProgramFilesFolder">
