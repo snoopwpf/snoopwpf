@@ -129,12 +129,13 @@ public sealed class BuildContext : FrostingContext
 
     /// <summary>
     /// Resolves the full MSBuild, which is required to build the C++ projects.
-    /// Prefers Visual Studio 2022 and falls back to the latest Visual Studio (including prereleases).
+    /// Prefers Visual Studio 2026 and falls back to the latest newer Visual Studio (including prereleases).
+    /// Visual Studio 2026 is the minimum, as older versions can't use the .NET 11 SDK.
     /// Returns <c>null</c> to let Cake resolve MSBuild itself.
     /// </summary>
     public FilePath? ResolveMSBuildPath()
     {
-        foreach (var version in new[] { "[17.0,18.0)", null })
+        foreach (var version in new[] { "[18.0,19.0)", "18.0" })
         {
             var installationPath = this.VSWhereLatest(new VSWhereLatestSettings
             {

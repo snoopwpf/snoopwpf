@@ -5,7 +5,7 @@ branches:
     - master
     - /v\d+\.\d+\.\d+/
 
-image: Visual Studio 2022
+image: Visual Studio 2026
 test: false
 
 nuget:
@@ -19,6 +19,9 @@ environment:
 install:
   - ps: Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile 'dotnet-install.ps1'
   - ps: ./dotnet-install.ps1 -JSonFile ./global.json -InstallDir "C:\Program Files\dotnet"
+  # Runtimes required to run the build project and the tests for older target frameworks
+  - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 8.0 -InstallDir "C:\Program Files\dotnet"
+  - ps: ./dotnet-install.ps1 -Runtime windowsdesktop -Channel 10.0 -InstallDir "C:\Program Files\dotnet"
 
 build_script:
   - ps: dotnet --info
