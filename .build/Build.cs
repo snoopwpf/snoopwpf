@@ -34,7 +34,7 @@ public static class Program
     private static string[] NormalizeArguments(string[] args)
     {
         if (args.Length > 0
-            && args[0].StartsWith('-') == false)
+            && args[0].StartsWith('-', StringComparison.Ordinal) == false)
         {
             return new[] { "--target", args[0] }.Concat(args.Skip(1)).ToArray();
         }

@@ -19,7 +19,7 @@ environment:
 install:
   - ps: Invoke-WebRequest 'https://dot.net/v1/dotnet-install.ps1' -OutFile 'dotnet-install.ps1'
   - ps: ./dotnet-install.ps1 -JSonFile ./global.json -InstallDir "C:\Program Files\dotnet"
-  # Runtimes required to run the build project and the tests for older target frameworks.
+  # Runtimes required to run the tests for older target frameworks and build tools that do not support .NET 11 yet (e.g. GitVersion).
   # The windowsdesktop runtime does not contain the matching base runtime (Microsoft.NETCore.App), so both have to be installed.
   # SkipNonVersionedFiles prevents dotnet.exe from the SDK being overwritten by an older version.
   - ps: ./dotnet-install.ps1 -Runtime dotnet -Channel 8.0 -InstallDir "C:\Program Files\dotnet" -SkipNonVersionedFiles
