@@ -1,6 +1,6 @@
 ﻿# Changelog for Snoop
 
-## 7.0.0
+## 7.0.0 (preview)
 
 - ### Breaking changes
 
