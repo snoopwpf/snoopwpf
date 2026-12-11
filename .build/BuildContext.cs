@@ -17,7 +17,7 @@ public sealed class BuildContext : FrostingContext
 
     public const string MasterBranch = "master";
 
-    public const string WixUIExtension = "WixToolset.UI.wixext/7.0.0";
+    public const string WixUIExtension = "WixToolset.UI.wixext/7.0.1";
 
     public static readonly string FenceOutput = "".PadLeft(30, '#');
 
